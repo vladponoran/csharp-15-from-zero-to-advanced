@@ -1,0 +1,18 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# style: how the code should look
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+csharp_style_prefer_range_operator = true:warning
+dotnet_style_coalesce_expression = true:warning
+
+# quality: a result that nobody uses, and a token that is not passed on, are always mistakes
+dotnet_diagnostic.CA1806.severity = error
+dotnet_diagnostic.CA2016.severity = error
+
+# this is a small program and not a library
+dotnet_diagnostic.CA1050.severity = none

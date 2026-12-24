@@ -1,0 +1,48 @@
+# Results of building, publishing and packing
+bin/
+obj/
+artifacts/
+out/
+*.nupkg
+*.snupkg
+*.binlog
+
+# Folders made by commands in the book
+/ch44/generated-44-26/
+/ch47/generated-47-32/
+/ch50/packages/
+/ch50/Consumer/unpacked/
+/ch51/l4/
+/ch51/l17/
+/ch51/patients/
+/ch51/variants/
+/ch51/Library/library/
+/ch54/delivery/
+
+# Data written by the Library and Lectern applications
+library-data/
+lectern-data/
+
+# Tests, coverage and measurements
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.received.txt
+*.trx
+*.coverage
+*.nettrace
+*.speedscope.json
+/ch49/first.xml
+coverage.xml
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

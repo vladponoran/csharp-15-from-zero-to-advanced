@@ -1,0 +1,46 @@
+using System.Collections;
+using System.Collections.ObjectModel;
+
+namespace Library;
+
+public sealed class KeyedStore<TKey, TItem> : IReadOnlyList<TItem>
+    where TKey : notnull, IEquatable<TKey>
+    where TItem : class, IHasKey<TKey>
+{
+    private readonly List<TItem> items = [];                    // the order of arrival
+    private readonly Dictionary<TKey, TItem> byKey = [];        // fast lookups by key
+
+    public KeyedStore() => ByKey = byKey.AsReadOnly();         // one view, created once
+
+    public int Count => items.Count;
+
+    public TItem this[int index] => items[index];               // List<T> checks the index
+
+    public ReadOnlyDictionary<TKey, TItem> ByKey { get; }       // a live view: no copy, no changes
+
+    public Result<TItem> Add(TItem item)
+    {
+        if (!byKey.TryAdd(item.Key, item))
+        {
+            return new Problem($"an item with the key {item.Key} already exists");
+        }
+        items.Add(item);
+        return item;
+    }
+
+    public Result<TItem> Find(TKey key) =>
+        byKey.TryGetValue(key, out TItem? item) ? item : new Problem($"no item with the key {key}");
+
+    public bool Remove(TKey key)
+    {
+        if (!byKey.Remove(key, out TItem? item))
+        {
+            return false;
+        }
+        items.Remove(item);                                     // O(n), but removals are rare
+        return true;
+    }
+
+    public IEnumerator<TItem> GetEnumerator() => items.GetEnumerator();
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}

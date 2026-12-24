@@ -1,0 +1,12 @@
+<Project>
+
+  <!-- Read before every project file below this folder -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0</Version>
+    <Authors>The Reading Room</Authors>
+  </PropertyGroup>
+
+</Project>

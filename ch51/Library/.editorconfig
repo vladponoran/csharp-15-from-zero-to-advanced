@@ -1,0 +1,19 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+
+# An exact comparison of texts is never the business of the user's language
+dotnet_diagnostic.CA1310.severity = error
+
+# IsbnCode is compared by sorting methods, and nobody writes < between two of them
+dotnet_diagnostic.CA1036.severity = suggestion
+
+[tests/**.cs]
+# The names of tests are sentences: A_book_on_loan_stays_in_the_store
+dotnet_diagnostic.CA1707.severity = none
+# A test that is switched off has to be repaired or deleted
+dotnet_diagnostic.xUnit1004.severity = error

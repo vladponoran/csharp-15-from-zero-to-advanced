@@ -1,0 +1,4 @@
+# Keep every file exactly as it was when the listings were run for the book.
+# In C#, the line endings of a source file are part of its multi-line strings,
+# so Git must not convert them.
+* -text

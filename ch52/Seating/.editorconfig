@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# say it when a flag or a goto could be a labeled jump
+dotnet_diagnostic.IDE0410.severity = warning

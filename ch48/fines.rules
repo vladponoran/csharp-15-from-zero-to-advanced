@@ -1,0 +1,4 @@
+# days: the fine, as a C# expression
+1-7: days * 0.25m
+8-30: 1.75m + (day - 7) * 0.50m
+31-: "lost"

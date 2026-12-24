@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Example.Parcels.Files</PackageId>
+    <Description>Reads parcels from a text file.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Parcels\Parcels.csproj" />
+  </ItemGroup>
+
+</Project>

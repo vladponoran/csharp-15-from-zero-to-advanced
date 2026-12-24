@@ -1,0 +1,11 @@
+T:System.Console;The core does not talk to people. Return a value, and Lectern.App shows it
+T:System.IO.File;The core has no files. Use Lectern.Storage
+T:System.IO.Directory;The core has no files. Use Lectern.Storage
+T:System.IO.FileStream;The core has no files. Use Lectern.Storage
+T:System.IO.StreamReader;The core has no files. Use Lectern.Storage
+T:System.IO.StreamWriter;The core has no files. Use Lectern.Storage
+P:System.DateTime.Now;The day comes from outside, as a parameter or from a TimeProvider
+P:System.DateTime.Today;The day comes from outside, as a parameter or from a TimeProvider
+P:System.DateTime.UtcNow;The day comes from outside, as a parameter or from a TimeProvider
+P:System.DateTimeOffset.Now;The day comes from outside, as a parameter or from a TimeProvider
+P:System.DateTimeOffset.UtcNow;The day comes from outside, as a parameter or from a TimeProvider

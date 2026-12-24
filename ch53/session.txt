@@ -1,0 +1,24 @@
+help
+add book 978-0441013593; Dune; 1965; Frank Herbert; 412
+add book 978-0141439587; Emma; 1815; Jane Austen; 474
+add audiobook 2000000000039; Emma; 1815; Jane Austen; Cătălina Ene; 960
+add game 2000000000015; Harbor Master; 2024; 2; 4
+copy 9780441013593
+copy 9780141439587
+copy 2000000000039
+join adult Ana Radu
+join child Mia Șerban
+lend 1 to 1
+lend 1 to 2
+reserve 9780441013593 for 2
+find emma
+find dune
+renew 1
+return 1
+member 2
+lend 9 to 1
+pay 1 2.405
+lend 2 to 2
+undo 2 the card of somebody else
+popular
+exit

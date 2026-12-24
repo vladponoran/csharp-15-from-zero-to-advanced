@@ -1,0 +1,6 @@
+T:System.IO.File;The core has no files. Use Library.Storage
+T:System.IO.Directory;The core has no files. Use Library.Storage
+T:System.IO.FileStream;The core has no files. Use Library.Storage
+P:System.DateTime.Now;Use LibraryClock, which knows the time zone and can be moved in tests
+P:System.DateTime.Today;Use LibraryClock
+P:System.DateTimeOffset.Now;Use LibraryClock

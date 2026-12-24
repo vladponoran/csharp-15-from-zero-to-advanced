@@ -1,0 +1,22 @@
+{"format":"lectern","version":1}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"title added","title":{"type":"book","author":"Frank Herbert","pages":412,"ean":"9780441013593","name":"Dune","year":1965}}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"title added","title":{"type":"book","author":"Jane Austen","pages":474,"ean":"9780141439587","name":"Emma","year":1815}}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"title added","title":{"type":"game","minPlayers":2,"maxPlayers":4,"ean":"2000000000015","name":"Harbor Master","year":2024}}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"copy added","copy":1,"ean":"9780441013593"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"copy added","copy":2,"ean":"9780441013593"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"copy added","copy":3,"ean":"9780141439587"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"copy added","copy":4,"ean":"2000000000015"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"member joined","member":1,"name":"Ana Radu","kind":"adult","until":"2028-03-01"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"member joined","member":2,"name":"Ion Pop","kind":"adult","until":"2028-03-01"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"member joined","member":3,"name":"Mia Șerban","kind":"child","until":"2028-03-01"}]}
+{"at":"2027-03-01T09:00:00+00:00","events":[{"event":"copy lent","copy":3,"member":1,"due":"2027-03-22"}]}
+{"at":"2027-03-04T09:00:00+00:00","events":[{"event":"copy lent","copy":1,"member":2,"due":"2027-03-25"}]}
+{"at":"2027-03-04T09:00:00+00:00","events":[{"event":"copy lent","copy":4,"member":3,"due":"2027-03-11"}]}
+{"at":"2027-03-04T09:00:00+00:00","events":[{"event":"hold placed","ean":"9780141439587","member":2}]}
+{"at":"2027-03-09T09:00:00+00:00","events":[{"event":"copy returned","copy":4}]}
+{"at":"2027-03-09T09:00:00+00:00","events":[{"event":"copy lent","copy":2,"member":3,"due":"2027-03-30"}]}
+{"at":"2027-03-25T09:00:00+00:00","events":[{"event":"copy returned","copy":3},{"event":"fee charged","member":1,"amount":0.60,"copy":3},{"event":"copy set aside","copy":3,"member":2,"until":"2027-03-30"}]}
+{"at":"2027-03-25T09:00:00+00:00","events":[{"event":"copy withdrawn","copy":1,"reason":"lost"}]}
+{"at":"2027-03-27T09:00:00+00:00","events":[{"event":"copy lent","copy":3,"member":2,"due":"2027-04-17"}]}
+{"at":"2027-03-27T09:00:00+00:00","events":[{"event":"fee paid","member":1,"amount":0.40}]}
+{"at":"2027-04-10T09:00:00+00:00","events":[{"event":"copy returned","copy":2}]}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- .NET Standard 2.0: usable from .NET Framework 4.6.1+, .NET Core 2.0+, Unity, ... -->
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- the default language version for this target is 7.3 -->
+    <LangVersion>15</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+Statement for Ana Pop
+  Dune          1.25
+  Emma          0.50
+  total         1.75

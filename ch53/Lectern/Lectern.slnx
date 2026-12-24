@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lectern.App/Lectern.App.csproj" />
+    <Project Path="src/Lectern.Core/Lectern.Core.csproj" />
+    <Project Path="src/Lectern.Storage/Lectern.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lectern.Tests/Lectern.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Barcodes/Barcodes.csproj" />
+  <Project Path="Barcodes.App/Barcodes.App.csproj" />
+</Solution>

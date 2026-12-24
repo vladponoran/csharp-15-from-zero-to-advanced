@@ -1,0 +1,14 @@
+join adult Ana Radu
+9780441013593
+9789730000016
+9780143039433
+9789919999926
+9780441013593
+member 1
+wait
+add book 9780143039433; The Grapes of Wrath; 1939; John Steinbeck; 464
+9780143039433
+find calinescu
+lend 1 to 1
+9780140449136
+exit

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PublishAot>true</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Lectern.Core\Lectern.Core.csproj" />
+    <ProjectReference Include="..\Lectern.Storage\Lectern.Storage.csproj" />
+  </ItemGroup>
+
+</Project>

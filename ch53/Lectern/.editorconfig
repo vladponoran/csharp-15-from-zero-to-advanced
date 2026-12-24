@@ -1,0 +1,22 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+
+# A switch that forgets a case is never finished, not even while we are working on it
+dotnet_diagnostic.CS8509.severity = error
+
+# An exact comparison of texts is never the business of the user's language
+dotnet_diagnostic.CA1310.severity = error
+
+# Event and Return are words of Visual Basic. Only C# uses these projects, and here they are the right names
+dotnet_diagnostic.CA1716.severity = none
+
+[tests/**.cs]
+# The names of tests are sentences: A_late_return_costs_a_fee
+dotnet_diagnostic.CA1707.severity = none
+# A test that is switched off has to be repaired or deleted
+dotnet_diagnostic.xUnit1004.severity = error

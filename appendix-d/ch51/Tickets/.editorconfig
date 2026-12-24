@@ -1,0 +1,8 @@
+root = true
+
+[*.cs]
+csharp_prefer_braces = true:warning
+dotnet_style_readonly_field = true:warning
+
+# one program, and not a library for others
+dotnet_diagnostic.CA1050.severity = none
