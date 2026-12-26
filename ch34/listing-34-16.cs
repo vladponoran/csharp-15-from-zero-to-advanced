@@ -2,7 +2,7 @@
 using System.Globalization;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
-// Every kind of pattern can be an arm; a when clause adds a condition the patterns cannot express
+// Every kind of pattern can be an arm; a when clause adds a condition on the variables of the pattern
 static string Review(Order order) => order switch
 {
     { Lines: 0 } => "empty order",

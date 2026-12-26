@@ -60,7 +60,7 @@ static Facilities ParseFacilities(string text)
 {
     // "Power,Quiet": the comma-separated form that Enum.TryParse accepts
     if (!Enum.TryParse(text, ignoreCase: true, out Facilities result) || (result & ~Facilities.All) != 0
-        || char.IsDigit(text[0]))
+        || !char.IsLetter(text[0]))
     {
         throw new FormatException($"Unknown facilities '{text}'.");
     }
@@ -69,7 +69,7 @@ static Facilities ParseFacilities(string text)
 
 static Zone ParseZone(string text)
 {
-    if (!Enum.TryParse(text, ignoreCase: true, out Zone zone) || !Enum.IsDefined(zone) || char.IsDigit(text[0]))
+    if (!Enum.TryParse(text, ignoreCase: true, out Zone zone) || !Enum.IsDefined(zone) || !char.IsLetter(text[0]))
     {
         throw new FormatException($"Unknown zone '{text}'.");
     }

@@ -10,7 +10,7 @@ internal class Program
         Show(5f);             // float: no Show(float); float -> double is the best conversion
         Show('A');            // char: no Show(char); char -> int is the best conversion
         Show((byte)3);        // byte: byte -> int is better than byte -> long or double
-        Show(3_000_000_000);  // the literal does not fit in an int, so it is a long
+        Show(3_000_000_000);  // the literal does not fit in an int, so it is a uint; uint -> long is the best conversion
         Show("five");         // string: exact match
         Show(null);           // null converts to string and to object; string is more specific
         Show(5m);             // decimal: no implicit conversion to double, so object is chosen

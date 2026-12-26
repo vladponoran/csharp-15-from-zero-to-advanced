@@ -13,7 +13,7 @@ try
 }
 catch (AggregateException e)
 {
-    Console.WriteLine($"{e.InnerExceptions.Count} level(s): {e.InnerException!.GetType().Name}, {e.InnerException.Message}");
+    Console.WriteLine($"directly inside: {e.InnerException!.GetType().Name}, {e.InnerException.Message}");
 }
 Console.WriteLine($"after failed: {after.Exception is not null}");
 
