@@ -26,7 +26,7 @@ twice = x => x + 100;                              // the variable keeps its typ
 Console.WriteLine($"twice(1) now: {twice(1)}, mixed(false): {mixed(false)}, choose(false): {choose(false)}");
 
 // Overload resolution looks at the lambda's body.
-Runner.Run(() => 42);                              // returns a value: Func<int> fits, Action does too
+Runner.Run(() => int.Parse("42"));                 // returns a value: Func<int> fits, Action does too
 Runner.Run(() => Console.Write(""));               // returns nothing: only Action fits
 Runner.Pick(() => 1);                              // 1 is an int: Func<int> is better than Func<double>
 Runner.Pick(() => 1.5);                            // only Func<double> fits

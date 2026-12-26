@@ -7,50 +7,59 @@ using System.Globalization;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 const int Keys = 1_000;
 const int Lookups = 2_000_000;
+const int Passes = 8;                                   // the JIT keeps improving the code during the first ones
 
-string[] isbns = new string[Keys];
-for (int i = 0; i < Keys; i++)
-{
-    isbns[i] = $"978-{i * 7919 % 1_000_000:000000}";
-}
+StringComparer ignoreCase = StringComparer.OrdinalIgnoreCase;
+string[] codes = new string[Keys];
 var source = new Dictionary<string, int>();
 for (int i = 0; i < Keys; i++)
 {
-    source[isbns[i]] = i;
+    codes[i] = $"Shelf-{i * 7919 % 1_000_000:000000}";
+    source[codes[i]] = i;
 }
 
-for (int pass = 1; pass <= 2; pass++)                   // pass 1 includes the JIT compilation
+for (int pass = 1; pass <= Passes; pass++)
 {
-    Console.WriteLine($"pass {pass}:");
+    bool show = pass == 1 || pass == Passes;            // only the first and the last pass are printed
+    if (show)
+    {
+        Console.WriteLine($"pass {pass}:");
+    }
     var stopwatch = Stopwatch.StartNew();
-    var dictionary = new Dictionary<string, int>(source);
-    Report("build Dictionary", stopwatch);
-    FrozenDictionary<string, int> frozen = source.ToFrozenDictionary();
-    Report("build FrozenDictionary", stopwatch);
-    ImmutableDictionary<string, int> immutable = source.ToImmutableDictionary();
-    Report("build ImmutableDictionary", stopwatch);
+    var dictionary = new Dictionary<string, int>(source, ignoreCase);
+    Report("build Dictionary", stopwatch, show);
+    FrozenDictionary<string, int> frozen = source.ToFrozenDictionary(ignoreCase);
+    Report("build FrozenDictionary", stopwatch, show);
+    ImmutableDictionary<string, int> immutable = source.ToImmutableDictionary(ignoreCase);
+    Report("build ImmutableDictionary", stopwatch, show);
 
     long sum = 0;
     for (int i = 0; i < Lookups; i++)
     {
-        sum += dictionary[isbns[i % Keys]];
+        sum += dictionary[codes[i % Keys]];
     }
-    Report("2,000,000 lookups, Dictionary", stopwatch);
+    Report("2,000,000 lookups, Dictionary", stopwatch, show);
     for (int i = 0; i < Lookups; i++)
     {
-        sum += frozen[isbns[i % Keys]];
+        sum += frozen[codes[i % Keys]];
     }
-    Report("2,000,000 lookups, Frozen", stopwatch);
+    Report("2,000,000 lookups, Frozen", stopwatch, show);
     for (int i = 0; i < Lookups; i++)
     {
-        sum += immutable[isbns[i % Keys]];
+        sum += immutable[codes[i % Keys]];
     }
-    Report("2,000,000 lookups, Immutable", stopwatch);
-    Console.WriteLine($"  checksum {sum}");
+    Report("2,000,000 lookups, Immutable", stopwatch, show);
+    if (show)
+    {
+        Console.WriteLine($"  checksum {sum}");
+    }
 }
 
-static void Report(string what, Stopwatch stopwatch)
+static void Report(string what, Stopwatch stopwatch, bool show)
 {
-    Console.WriteLine($"  {what,-32}{stopwatch.Elapsed.TotalMilliseconds,8:0.00} ms");
+    if (show)
+    {
+        Console.WriteLine($"  {what,-32}{stopwatch.Elapsed.TotalMilliseconds,8:0.00} ms");
+    }
     stopwatch.Restart();
 }

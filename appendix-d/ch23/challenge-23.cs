@@ -132,7 +132,7 @@ static class TableExtensions
         {
             if (first.Columns.Length != second.Columns.Length)
             {
-                throw new ArgumentException("the tables have different columns");
+                throw new ArgumentException("the tables have different numbers of columns");
             }
             Table result = first[..];
             for (int r = 0; r < second.RowCount; r++) result += second.GetRow(r);

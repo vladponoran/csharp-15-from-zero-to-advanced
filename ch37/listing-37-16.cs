@@ -22,5 +22,5 @@ Console.WriteLine("each with its own next step, and WhenAll:");
 watch.Restart();
 await Task.WhenAll(delays.Select(async delay => Show(await WorkAsync(delay))));
 
-void Show(int value) => Console.WriteLine($"  {value} at about {watch.ElapsedMilliseconds / 100 * 100} ms");
+void Show(int value) => Console.WriteLine($"  {value} at about {(watch.ElapsedMilliseconds + 50) / 100 * 100} ms");
 static async Task<int> WorkAsync(int milliseconds) { await Task.Delay(milliseconds); return milliseconds; }

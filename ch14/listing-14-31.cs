@@ -23,9 +23,10 @@ partial class Settings
         get;
         set
         {
-            if (value != field)
+            string theme = value.ToLowerInvariant();
+            if (theme != field)
             {
-                field = value.ToLowerInvariant();
+                field = theme;
                 Changes++;
             }
         }

@@ -1,5 +1,5 @@
 #:property PublishAot=false
-// Listing 50.16: a container in seventy lines
+// Listing 50.16: a container by hand
 using System.Reflection;
 
 using (var kitchen = new Kitchen())

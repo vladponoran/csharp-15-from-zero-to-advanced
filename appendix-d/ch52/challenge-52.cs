@@ -63,7 +63,7 @@ public static partial class Rules
 {
     public static IReadOnlyList<(Regex Rule, Verdict Verdict)> All { get; } =
     [
-        (ReservedType(), new BuildError("a type cannot have this name any more, or only with @")),
+        (ReservedType(), new BuildError("a keyword in C# 15: as a name, write it with @")),
         (WithCall(), new Danger("with(...) is not a call here, it passes arguments to the collection")),
         (ToDecimal(), new Danger("the result has up to 28 digits now, if the value is a double")),
         (ToSmall(), new Danger("a value that is too large gives the maximum now, if it is a double")),

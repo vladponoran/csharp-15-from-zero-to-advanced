@@ -76,7 +76,7 @@ class Color
     }
 
     private static bool TryParseByte(string hex, int start, out byte value) =>
-        byte.TryParse(hex.Substring(start, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out value);
+        byte.TryParse(hex.Substring(start, 2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out value);
 
     private static Color? Find(byte r, byte g, byte b)
     {

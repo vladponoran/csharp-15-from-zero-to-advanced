@@ -11,7 +11,7 @@ static class Spans
         {
             if ("aeiou".Contains(c)) vowels++;
         }
-        yield return vowels;                           // ... as long as no span is used after a yield
+        yield return vowels;                           // ... as long as no span is used across a yield
 
         ReadOnlySpan<char> again = text.AsSpan();
         yield return again.Length;

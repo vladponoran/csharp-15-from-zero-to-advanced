@@ -9,7 +9,7 @@ static string Name(Shape shape) => shape switch
     Square => "square",                       // CS8510: Rectangle already matches every Square
 };
 
-static int Corners(Shape shape)               // CS0161: a switch statement is never exhaustive
+static int Corners(Shape shape)               // CS0161: the switch does not handle null
 {
     switch (shape)
     {
