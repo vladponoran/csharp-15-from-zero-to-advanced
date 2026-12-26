@@ -1,4 +1,4 @@
-// Listing 31.2: LINQ is a library of generic extension methods on IEnumerable<T>
+// Listing 31.2: LINQ is a library of extension methods on IEnumerable<T>
 using System.Reflection;
 
 int[] numbers = [5, 12, 8, 21, 3, 16];
